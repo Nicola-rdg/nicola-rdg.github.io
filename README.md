@@ -1,7 +1,7 @@
 # Portfolio — Nicola Rodrigues
 
 Site statique (HTML / CSS, sans framework ni JavaScript) publié sur GitHub Pages :
-**https://nicola-rdg.github.io/mon-portefolio/**
+**https://nicola-rdg.github.io/**
 
 ## Structure
 
