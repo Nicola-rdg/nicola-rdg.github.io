@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replanification ferroviaire par IA (Alstom) · Nicola Rodrigues</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="kicker"><a href="../index.html">← Retour au portfolio</a></p>
+  <h1>Replanification ferroviaire par IA (Alstom)</h1>
+  <p class="lead">Projet industriel d’équipe (5&nbsp;étudiants, 100&nbsp;h) à Centrale Méditerranée avec Alstom, dans le cadre du programme européen AI4REALNET et du Flatland Challenge (ECML 2026) — rendu prévu en mars 2027.</p>
+</header>
+
+<main>
+<section>
+  <h2><span class="num">1</span>Contexte et problème</h2>
+  <p>L’objectif principal (<em>use case&nbsp;1</em>) est de replanifier automatiquement la circulation des trains après pannes et retards imprévus, sous supervision d’un opérateur humain. Le banc de test s’appuie sur le benchmark du <b>Flatland Challenge (ECML 2026)</b>&nbsp;: 7&nbsp;niveaux × 5&nbsp;scénarios (score maximal 35), environnement <code>flatland-rl 4.2.6</code>, budget de 4&nbsp;CPU et 30&nbsp;minutes par scénario.</p>
+  <p>Livrables attendus pour mars 2027&nbsp;: code reproductible et article scientifique (~20&nbsp;pages en LaTeX).</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Banc d’évaluation reproductible</h2>
+  <p>Mise en place d’une image Docker reproduisant exactement l’environnement de l’évaluateur officiel (Python&nbsp;3.12 + <code>flatland-rl 4.2.6</code>) et d’un harnais de mesure complet (score officiel + indicateurs opérationnels&nbsp;: taux de trains arrivés, retards, arrêts intermédiaires desservis, arrêts en voie).</p>
+  <p><b>Validation&nbsp;:</b> exécution déterministe et score rigoureusement identique à la chaîne officielle Flatland sur 28&nbsp;scénarios (écart mesuré&nbsp;: <b>0,0000</b>).</p>
+</section>
+
+<section>
+  <h2><span class="num">3</span>État de l’art reproduit</h2>
+  <p>Les références du classement public (25&nbsp;soumissions) ont été reproduites localement sur le banc Docker afin de mesurer précisément où se situent les marges d’amélioration&nbsp;:</p>
+  <div class="table-wrap">
+    <table class="results">
+      <thead>
+        <tr>
+          <th>Solution</th>
+          <th class="num-col">Officiel /35</th>
+          <th class="num-col">Curriculum public /27</th>
+          <th class="num-col">6 grands réseaux avec pannes /6</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1er du classement (<code>v4-sipp-locks</code>, planification SIPP)</td>
+          <td class="num-col">20,84</td>
+          <td class="num-col">25,35 (100&nbsp;% arrivés)</td>
+          <td class="num-col">4,04 (40&nbsp;% arrivés)</td>
+        </tr>
+        <tr>
+          <td>Baseline organisateurs (<em>Deadlock Avoidance</em>)</td>
+          <td class="num-col">10,73</td>
+          <td class="num-col">19,55 (71&nbsp;% arrivés)</td>
+          <td class="num-col">2,84 (16&nbsp;% arrivés)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Sur le curriculum public, le gagnant ramène les arrêts en voie de 300 à 51 et ne laisse aucun train bloqué (contre 29&nbsp;% non arrivés pour la baseline). En revanche, sur un grand réseau de 532&nbsp;trains soumis à des pannes, son taux d’arrivée chute à <b>14&nbsp;%</b> (en ~71&nbsp;min sur portable, contre 97&nbsp;% sans pannes)&nbsp;: la principale marge de progrès porte sur la gestion des perturbations à grande échelle.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Analyse critique du benchmark</h2>
+  <p>La lecture directe du code de <code>flatland-rl 4.2.6</code> a mis en évidence un biais de notation important&nbsp;: chaque passage <code>MOVING → STOPPED</code> subit une pénalité de 250&nbsp;×&nbsp;vitesse, alors qu’un arrêt intermédiaire n’est validé que si le train s’y arrête. Sauter un arrêt (−50) devient donc mathématiquement «&nbsp;rentable&nbsp;»&nbsp;: ni la baseline ni le gagnant ne desservent un seul arrêt intermédiaire.</p>
+  <p>La version <code>4.3.0</code> corrige cette règle en ne pénalisant plus les arrêts volontaires. L’analyse montre donc l’intérêt d’évaluer notre future méthode à la fois sur le protocole officiel <code>4.2.6</code> et sous les règles corrigées, plus fidèles aux contraintes opérationnelles d’Alstom.</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Avancement et suite</h2>
+  <p><b>État actuel (décembre 2026)&nbsp;:</b> le banc d’évaluation Docker est validé et l’état de l’art est reproduit ; l’équipe n’a pas encore produit de méthode propre qui surpasse le gagnant. La suite du projet (janvier à mars 2027) consiste à concevoir et évaluer nos améliorations de replanification sur les grands réseaux perturbés, puis à rédiger l’article scientifique final.</p>
+  <p><em>Le dépôt de travail est privé pendant la durée du projet industriel.</em></p>
+</section>
+</main>
+
+<footer><p>Nicola Rodrigues · <a href="../index.html">portfolio</a></p></footer>
+</body>
+</html>

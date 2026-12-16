@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infrastructure Linux auto-hébergée · Nicola Rodrigues</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="kicker"><a href="../index.html">← Retour au portfolio</a></p>
+  <h1>Infrastructure Linux auto-hébergée</h1>
+  <p class="lead">Projet personnel d’administration système et de déploiement conteneurisé (2026) : serveur domestique sous contrainte matérielle stricte complété par un VPS Linux durci.</p>
+</header>
+
+<main>
+<section>
+  <h2><span class="num">1</span>Objectif</h2>
+  <p>Auto-héberger des services personnels de manière souveraine et compréhensible, tout en pratiquant l’administration Linux, Docker, le réseau privé, le durcissement sécurité et la gestion de sauvegardes en conditions réelles.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Serveur domestique (ancien portable reconverti)</h2>
+  <p>Un ancien ordinateur portable d’entrée de gamme (processeur 2&nbsp;cœurs, <b>1,8&nbsp;Go de RAM</b>) a été reconverti en serveur sous <b>Debian</b> avec disque externe pour le stockage&nbsp;:</p>
+  <ul>
+    <li><b>Conteneurisation sous contrainte&nbsp;:</b> une dizaine de services Docker actifs (gestion photo, domotique, gestionnaire de mots de passe, filtrage DNS, suivi financier Flask/Gunicorn) avec limites mémoire par conteneur et swap compressé (<code>zram</code>).</li>
+    <li><b>Réseau 100&nbsp;% privé&nbsp;:</b> aucun port ouvert sur internet ; accès distant chiffré via <b>Tailscale</b> et terminaison HTTPS locale par <b>Nginx Proxy Manager</b>.</li>
+    <li><b>Fiabilité et sauvegardes&nbsp;:</b> cyclage automatisé de la charge batterie par prise connectée et sauvegardes hebdomadaires chiffrées (GPG) vers le cloud et le stockage local.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">3</span>VPS Linux durci</h2>
+  <p>En complément du serveur domestique, mise en place d’un VPS Ubuntu dédié aux services devant rester accessibles de l’extérieur et à la synchronisation privée de notes techniques&nbsp;:</p>
+  <ul>
+    <li><b>Durcissement système&nbsp;:</b> accès SSH par clé uniquement, pare-feu <code>ufw</code> restrictif, protection <code>fail2ban</code> et mises à jour de sécurité automatiques.</li>
+    <li><b>Séparation des rôles&nbsp;:</b> comptes distincts entre administration, serveur Git restreint (<code>git-shell</code>) et exécution des conteneurs en <b>Docker rootless</b> exposés uniquement sur <code>localhost</code> derrière <b>Caddy</b> (HTTPS automatique).</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Ce que j’en retiens</h2>
+  <p>Faire tourner une pile complète sur 1,8&nbsp;Go de RAM oblige à mesurer l’empreinte réelle de chaque conteneur, à diagnostiquer proprement les incidents (OOM, DNS, paramètres noyau) et à privilégier des architectures sobres. La séparation stricte entre réseau privé et services exposés en Docker rootless transpose directement de bonnes pratiques utiles pour déployer des services data ou IA en production.</p>
+</section>
+</main>
+
+<footer><p>Nicola Rodrigues · <a href="../index.html">portfolio</a></p></footer>
+</body>
+</html>

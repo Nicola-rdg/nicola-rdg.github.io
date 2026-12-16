@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prix négatifs de l’électricité en France · Nicola Rodrigues</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="kicker"><a href="../index.html">← Retour au portfolio</a></p>
+  <h1>Prix négatifs de l’électricité en France</h1>
+  <p class="lead">Projet de Machine Learning (3A Centrale Méditerranée, option DDEFI) mené en équipe de trois avec Florent Baumet et Alexandre Lainé — cas d’étude Calanques Chaleur (décembre 2026 à février 2027).</p>
+</header>
+
+<main>
+<section>
+  <h2><span class="num">1</span>La décision servie</h2>
+  <p>Chaque matin avant 9&nbsp;h&nbsp;00 CET à J&minus;1, le responsable d’exploitation d’une chaufferie hybride urbaine (chaudière gaz + chaudière électrique d’appoint de 10&nbsp;MW couplée à un ballon tampon, sous contrat indexé Spot Day-Ahead FR) doit décider, pour chacune des 24&nbsp;heures du lendemain, s’il bascule sur l’électricité ou reste au gaz.</p>
+  <p>Les frais fixes réseau et taxes (~40&nbsp;€/MWh) compensant le coût marginal du gaz (~40&nbsp;€/MWh thermique), le point mort se situe autour de 0&nbsp;€/MWh. Les deux erreurs sont fortement asymétriques (calibrées uniquement sur 2024)&nbsp;: basculer sur une heure positive coûte environ 550–600&nbsp;€/h (faux positif), tandis que rester au gaz sur une heure négative fait manquer environ 100&nbsp;€/h d’économie (faux négatif). Le seuil bayésien qui minimise le coût attendu se situe autour de t* ≈ 0,80–0,85.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Les données et garde-fous</h2>
+  <p>Trois sources publiques couvrant la période du 1er janvier 2024 au 30 novembre 2026 (~25&nbsp;500 heures normalisées en UTC, dont 352&nbsp;heures négatives en 2024 et 513 en 2025)&nbsp;:</p>
+  <ul>
+    <li><b>Prix Day-Ahead France</b>&nbsp;: ENTSO-E Transparency Platform (plan B&nbsp;: SMARD, licence CC&nbsp;BY&nbsp;4.0), avec agrégation horaire homogène depuis le passage au pas 15&nbsp;minutes le 1er octobre 2025.</li>
+    <li><b>Consommation et production par filière</b>&nbsp;: RTE éco2mix temps réel via ODRÉ (Licence Ouverte Etalab 2.0), strictement filtré avant 9&nbsp;h&nbsp;00 CET à J&minus;1 (sans jamais utiliser les séries définitives consolidées a posteriori).</li>
+    <li><b>Prévisions météo archivées</b>&nbsp;: Open-Meteo <em>Previous Runs</em> (CC&nbsp;BY&nbsp;4.0) — rayonnement solaire, vent à 100&nbsp;m et température sur une grille France / Allemagne / Espagne, en ne retenant que les runs initialisés avant 9&nbsp;h&nbsp;00 CET à J&minus;1.</li>
+  </ul>
+  <p><b>Garde-fous&nbsp;:</b> test automatisé bloquant toute variable publiée après 9&nbsp;h&nbsp;00 CET à J&minus;1, coupe chronologique figée (entraînement et calibration <em>out-of-fold</em> sur 2024, validation sur 2025, jeu de test 2026 scellé jusqu’à l’évaluation finale) et validation humaine obligatoire avec maintien au gaz par défaut en cas de donnée manquante.</p>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Les trois modèles et la métrique</h2>
+  <p>La métrique de décision est le coût attendu journalier C(t) = c<sub>FP</sub>·FP + c<sub>FN</sub>·FN au seuil t* sur 2025 (avec sensibilité à ±20&nbsp;% et vérification en euros réels aux prix observés). Les métriques probabilistes suivies sont la PR-AUC (classe rare à ~4–6&nbsp;%), la log-loss, le Brier score et la courbe de fiabilité.</p>
+  <table class="skills">
+    <tr><th>Naïf</th><td>Références «&nbsp;toujours rester au gaz&nbsp;» et persistance J&minus;1 (connue dès J&minus;2 à 13&nbsp;h&nbsp;00). <em>Résultats à publier au jalon&nbsp;2 (fin janvier 2027).</em></td></tr>
+    <tr><th>Meilleur</th><td>Régression logistique régularisée L2 (implémentée <em>from scratch</em> puis scikit-learn), calibrée, seuillée à t* avec étude d’ablation pré-enregistrée.</td></tr>
+    <tr><th>Lourd</th><td>LightGBM calibré, comparé honnêtement sur le coût attendu et audité une seule fois sur le jeu de test 2026 scellé.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Avancement et jalons</h2>
+  <p><b>Décembre 2026 (Jalon 1 livré)&nbsp;:</b> cadrage métier, cahier des charges complet, carte des fuites temporelles, choix des sources et initialisation du dépôt GitHub avec intégration continue et rotation des rôles (revue sur le modèle naïf, modélisation sur la régression logistique, données sur LightGBM).</p>
+  <p><b>Prochaines étapes&nbsp;:</b> pipeline reproductible (<code>make reproduce</code> + CI verte), modèles naïf et logistique le 29&nbsp;janvier 2027 (Jalon&nbsp;2) ; modèle lourd et audit final sur 2026 pour la soutenance des 11–12&nbsp;février 2027. Les métriques chiffrées et courbes de coût/calibration seront publiées ici dès leur validation.</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>Ce que j’en retiens</h2>
+  <p>Le plus gros gain de rigueur intervient avant la première ligne de modèle&nbsp;: poser correctement le point mort économique, vérifier l’horodatage réel de chaque source (notamment les <em>init times</em> météo et les séries temps réel vs consolidées) et aligner la cible sur la décision réelle évite des fuites silencieuses qui fausseraient entièrement le coût attendu.</p>
+  <p class="links"><a href="https://github.com/FlorentBaumet/PROJET_DATA_DDEFI_001">Dépôt GitHub</a> · <a href="https://github.com/FlorentBaumet/PROJET_DATA_DDEFI_001/blob/main/docs/cahier-des-charges.md">Cahier des charges complet</a></p>
+</section>
+</main>
+
+<footer><p>Nicola Rodrigues · <a href="../index.html">portfolio</a></p></footer>
+</body>
+</html>

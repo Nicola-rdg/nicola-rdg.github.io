@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nicola Rodrigues · Ingénieur data</title>
-<meta name="description" content="Portfolio de Prénom Nom, élève ingénieur Centrale Méditerranée, option DDEFI : projets de machine learning, CV, contact.">
+<title>Nicola Rodrigues · Data Science &amp; IA</title>
+<meta name="description" content="Portfolio de Nicola Rodrigues, élève ingénieur à Centrale Méditerranée (option DDEFI) et étudiant en M2 Data Science (AMU) : projets de machine learning, deep learning, vision par ordinateur, optimisation et infrastructure.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="masthead">
-  <p class="kicker">Centrale Méditerranée · option&nbsp;DDEFI · promotion 2027</p>
+  <p class="kicker">Centrale Méditerranée · option&nbsp;DDEFI · M2 Data Science (AMU) · promotion 2027</p>
   <h1>Nicola Rodrigues</h1>
-  <p class="lead">Élève ingénieur en mathématiques appliquées à la data science. Je cherche un stage de fin d’études en data science à partir d’avril 2027.</p>
+  <p class="lead">Élève ingénieur en dernière année à Centrale Méditerranée et étudiant en M2 Data Science (Aix-Marseille Université). Je recherche un stage de fin d’études de 6&nbsp;mois en Data Science, IA ou agents&nbsp;IA à partir de fin mars 2027.</p>
   <nav>
     <a href="#projets">Projets</a>
-    <a href="#parcours">Parcours</a>
+    <a href="#formation">Formation</a>
+    <a href="#experiences">Expériences</a>
     <a href="#competences">Compétences</a>
     <a href="cv/cv.pdf">CV (PDF)</a>
     <a href="#contact">Contact</a>
@@ -24,50 +25,89 @@
 <main>
 <section id="projets">
   <h2><span class="num">1</span>Projets</h2>
-  <p class="intro">Chaque projet suit la même méthode&nbsp;: une décision à servir, une métrique, trois modèles comparés honnêtement, un dépôt qui tourne chez quelqu’un d’autre.</p>
+  <p class="intro">Sélection de projets académiques, industriels et personnels en machine learning, deep learning, vision par ordinateur, optimisation et infrastructure.</p>
 
   <article class="project">
-    <h3>Score de défaut de crédit <span class="tag">machine learning</span></h3>
-    <p class="meta">Octobre 2026 à mars 2027 · équipe de trois · Python, scikit-learn, XGBoost, FastAPI</p>
-    <p>Prédire le défaut de paiement de 30&nbsp;000 clients (données UCI) pour aider un analyste crédit à décider. Modèle naïf, régression logistique calibrée, gradient boosting, seuil fixé par les coûts d’erreur, API et surveillance de la dérive.</p>
-    <p class="links"><a href="https://github.com/VOTRE-COMPTE/VOTRE-DEPOT">Dépôt GitHub</a> · <a href="projets/score-defaut.html">Fiche du projet</a></p>
+    <h3>Prédiction des heures à prix négatifs — marché électrique français <span class="tag">machine learning · en cours</span></h3>
+    <p class="meta">Décembre 2026 à février 2027 · équipe de 3 (Centrale Méditerranée) · Python, scikit-learn, LightGBM, ENTSO-E, ODRÉ, Open-Meteo</p>
+    <p>Aider une chaufferie hybride (10&nbsp;MW gaz/électrique, cas d’étude Calanques Chaleur) à programmer avant 9&nbsp;h à J&minus;1 les bascules vers la chaudière électrique sur le marché Day-Ahead France. Classification binaire calibrée avec coûts d’erreur asymétriques (~550–600&nbsp;€/h en faux positif contre ~100&nbsp;€/h en faux négatif), seuil bayésien t* ≈ 0,80–0,85, garde-fous anti-fuite temporelle et coupe chronologique figée (2024 / 2025 / 2026).</p>
+    <p class="links"><a href="https://github.com/FlorentBaumet/PROJET_DATA_DDEFI_001">Dépôt GitHub</a> · <a href="projets/prix-negatifs-electricite.html">Fiche du projet</a></p>
   </article>
 
   <article class="project">
-    <h3>Titre du deuxième projet <span class="tag">finance</span></h3>
-    <p class="meta">Dates · seul ou en équipe · outils</p>
-    <p>Trois phrases&nbsp;: le problème, ce que vous avez fait, ce que ça a donné (un chiffre, avec son intervalle).</p>
-    <p class="links"><a href="#">Dépôt GitHub</a></p>
+    <h3>IA pour la replanification ferroviaire — projet industriel Alstom <span class="tag">optimisation &amp; IA · en cours</span></h3>
+    <p class="meta">2026 à mars 2027 · équipe de 5 (100&nbsp;h, AI4REALNET / Flatland ECML 2026) · Python, Docker</p>
+    <p>Replanification automatique des trains après pannes et retards sur le benchmark Flatland Challenge (ECML 2026), avec livraison d’un code reproductible et d’un article scientifique prévue en mars 2027. Banc d’évaluation Docker validé à l’identique contre l’évaluateur officiel sur 28&nbsp;scénarios (écart 0,0000), état de l’art reproduit (1er du classement : 25,35/27 sur le curriculum public mais 40&nbsp;% de trains arrivés sur les grands réseaux avec pannes) et mise en évidence d’une faille de notation sur les arrêts intermédiaires.</p>
+    <p class="links"><a href="projets/replanification-ferroviaire-alstom.html">Fiche du projet</a></p>
+  </article>
+
+  <article class="project">
+    <h3>Deep learning pour l’image <span class="tag">deep learning</span></h3>
+    <p class="meta">Automne 2026 · M2 Data Science (AMU) · Python, PyTorch</p>
+    <p>Implémentation complète en PyTorch, sans modèles pré-entraînés, de réseaux convolutifs de classification, débruiteurs (DnCNN, U-Net, autoencodeurs) et VAE convolutif sur MNIST, ainsi que d’un VAE et d’un modèle de diffusion (DDPM) sur données synthétiques 2D. En complément, détection de fissures sur images de surfaces comparant classification supervisée (CNN) et détection d’anomalies par autoencodeur convolutif.</p>
+    <p class="links"><a href="projets/deep-learning-image.html">Fiche du projet</a></p>
+  </article>
+
+  <article class="project">
+    <h3>Analyse vidéo de matchs de football <span class="tag">computer vision</span></h3>
+    <p class="meta">2026 · projet personnel · Python, PyTorch, YOLOv8, ByteTrack, OpenCV, scikit-learn</p>
+    <p>Assemblage d’un pipeline complet de vision par ordinateur à partir de modèles pré-entraînés : détection des joueurs, arbitres et ballon (YOLOv8), suivi multi-objets (ByteTrack) et séparation des équipes par K-means sur les couleurs de maillots. Projection en mini-carte tactique 2D par homographie RANSAC sur les points clés du terrain détectés par un HRNet pré-entraîné, stabilisée par interpolation temporelle et rejet des homographies imprécises.</p>
+    <p class="links"><a href="projets/analyse-video-football.html">Fiche du projet</a></p>
+  </article>
+
+  <article class="project">
+    <h3>Infrastructure Linux auto-hébergée <span class="tag">système &amp; infra</span></h3>
+    <p class="meta">2026 · projet personnel · Debian, Ubuntu, Docker, Nginx, Caddy, Tailscale</p>
+    <p>Reconversion d’un ancien ordinateur portable (1,8&nbsp;Go de RAM) en serveur Debian sous Docker : services conteneurisés sous limites mémoire strictes, accès privé via Tailscale sans exposition publique et sauvegardes chiffrées automatisées. Complété par un VPS Linux durci (SSH par clé, pare-feu ufw, fail2ban, Docker rootless derrière Caddy HTTPS) hébergeant des services personnels et un serveur Git privé.</p>
+    <p class="links"><a href="projets/infrastructure-auto-hebergee.html">Fiche du projet</a></p>
   </article>
 </section>
 
-<section id="parcours">
-  <h2><span class="num">2</span>Parcours</h2>
+<section id="formation">
+  <h2><span class="num">2</span>Formation</h2>
   <dl class="timeline">
-    <dt>2023 à 2027</dt><dd><b>Centrale Méditerranée</b>, diplôme d’ingénieur, option DDEFI (data et finance).</dd>
-    <dt>Été 2026</dt><dd><b>Stage</b>, entreprise, ville. Une phrase sur ce que vous avez livré.</dd>
-    <dt>2021 à 2023</dt><dd><b>Classes préparatoires</b>, lycée, ville.</dd>
+    <dt>2026 – 2027</dt>
+    <dd><b>Aix-Marseille Université (AMU)</b>, Marseille — Master 2 <em>Mathématiques appliquées, Statistique — parcours Data Science</em> (en parallèle de la 3A). Apprentissage automatique, deep learning, optimisation convexe, algorithmes proximaux, simulation stochastique.</dd>
+    <dt>2024 – 2027</dt>
+    <dd><b>Centrale Méditerranée</b>, Marseille — Diplôme d’ingénieur généraliste, parcours <em>Données et décision</em> (option DDEFI, spécialité <em>Analyse et données</em>). Apprentissage statistique, séries temporelles et prévision, Python pour la data science, IA et aide à la décision.</dd>
+    <dt>Fév. – juil. 2026</dt>
+    <dd><b>Instituto Superior Técnico (IST)</b>, Lisbonne — Semestre d’échange Erasmus en anglais (<em>MSc Industrial Engineering and Management</em>). Planification et contrôle des opérations (optimisation linéaire), gestion des risques, finance quantitative, logistique et distribution.</dd>
+    <dt>2022 – 2024</dt>
+    <dd><b>Lycée Berthollet</b>, Annecy — Classes préparatoires aux grandes écoles (<b>MPSI / PSI*</b>).</dd>
+  </dl>
+</section>
+
+<section id="experiences">
+  <h2><span class="num">3</span>Expériences</h2>
+  <dl class="timeline">
+    <dt>Déc. 2024 – déc. 2025</dt>
+    <dd><b>Bureau des sports — Centrale Méditerranée</b>, Marseille — <em>Responsable des tournois</em>. Organisation des compétitions de l’école (Tournoi Interassos, Fête des sports, tournoi caritatif Téléthon), coordination de dizaines d’équipes et logistique.</dd>
+    <dt>Étés 2022 – 2026</dt>
+    <dd><b>Intermarché, L’Entrepôt du Bricolage, Eiffage Construction</b> (Haute-Savoie) — <em>Emplois saisonniers</em> (5 à 6&nbsp;semaines par été) en logistique, gestion de rayon et BTP.</dd>
   </dl>
 </section>
 
 <section id="competences">
-  <h2><span class="num">3</span>Compétences</h2>
+  <h2><span class="num">4</span>Compétences</h2>
   <table class="skills">
-    <tr><th>Programmation</th><td>Python (pandas, scikit-learn, XGBoost), SQL, Git et GitHub, tests et intégration continue</td></tr>
-    <tr><th>Mathématiques</th><td>Régression, vraisemblance, optimisation convexe, séries temporelles, probabilités</td></tr>
-    <tr><th>Finance</th><td>Risque de crédit, valorisation, gestion de portefeuille</td></tr>
-    <tr><th>Langues</th><td>Français (natif), anglais (C1), autre</td></tr>
+    <tr><th>Domaines</th><td>Machine Learning, Deep Learning, Computer Vision, Séries temporelles, Optimisation (convexe, sous contraintes, MILP), Modèles génératifs (VAE, DDPM)</td></tr>
+    <tr><th>Data &amp; IA</th><td>Python (PyTorch, scikit-learn, XGBoost, Pandas, NumPy, OpenCV, YOLO, Matplotlib, Streamlit), SQL, Power BI, Dataiku, Jupyter</td></tr>
+    <tr><th>Outils &amp; langages</th><td>Git et GitHub, Docker, Linux (Debian / Ubuntu), Nginx, Caddy, Tailscale, C++, Java, R</td></tr>
+    <tr><th>Formations en ligne</th><td>MOOC Scikit-learn (Inria), certification MOOC Gestion de projet, parcours Kaggle (Pandas, Feature Engineering, Random Forest, XGBoost, pipelines)</td></tr>
+    <tr><th>Langues</th><td>Français (natif), anglais (professionnel — B2+/C1, semestre d’études en anglais à Lisbonne ; TOEIC prévu en mars 2027)</td></tr>
+    <tr><th>Centres d’intérêt</th><td>Football (7&nbsp;ans en club), randonnée, escalade</td></tr>
   </table>
 </section>
 
 <section id="contact">
-  <h2><span class="num">4</span>Contact</h2>
-  <p><a href="mailto:prenom.nom@centrale-med.fr">prenom.nom@centrale-med.fr</a> · <a href="https://www.linkedin.com/in/votre-profil">LinkedIn</a> · <a href="https://github.com/VOTRE-COMPTE">GitHub</a> · <a href="https://www.kaggle.com/votre-compte">Kaggle</a></p>
+  <h2><span class="num">5</span>Contact</h2>
+  <p><a href="mailto:nicola.rodrigues@centrale-med.fr">nicola.rodrigues@centrale-med.fr</a> · <a href="https://www.linkedin.com/in/nicola-rodrigues">LinkedIn</a> · <a href="https://github.com/Nicola-rdg">GitHub</a></p>
+  <p>Basé à Marseille (originaire de Haute-Savoie) · mobilité France et Suisse frontalière pour un stage PFE de 6&nbsp;mois à partir de fin mars 2027.</p>
 </section>
 </main>
 
 <footer>
-  <p>Nicola Rodrigues · mis à jour en octobre 2026 · <a href="https://github.com/VOTRE-COMPTE/VOTRE-DEPOT">source de cette page</a></p>
+  <p>Nicola Rodrigues · mis à jour en décembre 2026 · <a href="https://github.com/Nicola-rdg/mon-portefolio">source de cette page</a></p>
 </footer>
 </body>
 </html>

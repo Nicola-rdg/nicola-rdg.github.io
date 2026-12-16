@@ -44,7 +44,17 @@ h2 .num { display: block; align-self: start; margin-top: 0.62rem; height: 0; bor
 section > :not(h2):not(.timeline):not(.skills) { margin-left: calc(var(--left) + var(--gap)); }
 .intro { margin-top: 0; color: var(--ink-2); }
 p { margin: 0 0 0.8rem; }
+main ul { margin: 0 0 0.85rem; padding-left: 1.25rem; }
+main li { margin-bottom: 0.3rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; }
 main a, .links a { color: var(--accent); text-underline-offset: 0.15em; }
+
+/* Tableaux de résultats dans les fiches projets */
+.table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
+.results { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.results th, .results td { padding: 0.4rem 0.6rem 0.4rem 0; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.results thead th { border-bottom: 1.5px solid var(--accent); color: var(--accent); font-weight: 700; }
+.results td.num-col, .results th.num-col { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Projets */
 .project { margin-top: 1.1rem; margin-bottom: 1.1rem; }

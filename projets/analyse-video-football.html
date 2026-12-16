@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse vidéo de matchs de football · Nicola Rodrigues</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="kicker"><a href="../index.html">← Retour au portfolio</a></p>
+  <h1>Analyse vidéo de matchs de football</h1>
+  <p class="lead">Projet personnel de vision par ordinateur (2026) : assemblage d’un pipeline complet de détection, suivi multi-objets, attribution d’équipe et projection tactique 2D en Python.</p>
+</header>
+
+<main>
+<section>
+  <h2><span class="num">1</span>Objectif</h2>
+  <p>À partir d’une séquence vidéo télévisée de match de football, extraire automatiquement la position des joueurs, des arbitres et du ballon, distinguer les deux équipes et projeter l’ensemble sur une mini-carte tactique 2D vue de dessus.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Architecture du pipeline</h2>
+  <table class="skills">
+    <tr><th>Détection</th><td><code>YOLOv8</code> utilisant des poids pré-entraînés repris d’un projet football existant (non ré-entraînés) pour détecter joueurs, arbitres et ballon.</td></tr>
+    <tr><th>Suivi multi-objets</th><td><code>ByteTrack</code> pour maintenir des identifiants cohérents d’une image à l’autre malgré les déplacements rapides.</td></tr>
+    <tr><th>Équipes</th><td>Clustering <code>K-means</code> (scikit-learn) sur les couleurs dominantes des maillots dans chaque boîte englobante.</td></tr>
+    <tr><th>Mini-carte 2D</th><td>Détection des points clés du terrain par un <code>HRNet</code> pré-entraîné, calcul de la matrice d’homographie par <code>RANSAC</code> (OpenCV), stabilisation par interpolation temporelle des points et rejet des homographies imprécises.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Stabilisation de la projection 2D</h2>
+  <p>La principale difficulté pratique vient du mouvement de la caméra et des images où trop peu de lignes du terrain sont visibles&nbsp;: une homographie bruitée fait «&nbsp;sauter&nbsp;» tous les joueurs sur la vue 2D. L’ajout d’un filtrage robuste (<code>RANSAC</code>), du rejet des transformations aberrantes et d’une interpolation temporelle des points clés stabilise nettement le rendu tactique.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Limites et pistes d’amélioration</h2>
+  <p>Ce projet repose sur l’assemblage de poids pré-entraînés (aucun fine-tuning maison revendiqué). Les principales limites restent les occlusions prolongées lors des duels, la détection du ballon sur les plans larges et la sensibilité du clustering couleur aux ombres portées sur la pelouse. Les pistes suivantes seraient une évaluation quantitative sur séquences annotées et le remplacement du clustering couleur brut par des embeddings visuels.</p>
+</section>
+</main>
+
+<footer><p>Nicola Rodrigues · <a href="../index.html">portfolio</a></p></footer>
+</body>
+</html>

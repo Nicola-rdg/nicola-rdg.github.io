@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep learning pour l’image · Nicola Rodrigues</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="kicker"><a href="../index.html">← Retour au portfolio</a></p>
+  <h1>Deep learning pour l’image</h1>
+  <p class="lead">Travaux pratiques et projets de vision réalisés en M2 Data Science (Aix-Marseille Université, automne 2026) — implémentations complètes en PyTorch sans modèles pré-entraînés.</p>
+</header>
+
+<main>
+<section>
+  <h2><span class="num">1</span>Architectures implémentées en PyTorch</h2>
+  <p>L’ensemble des modèles a été codé et entraîné en PyTorch sans recourir à des poids pré-entraînés, afin de maîtriser directement les fonctions de perte, les architectures et la stabilité d’entraînement&nbsp;:</p>
+  <table class="skills">
+    <tr><th>Classification</th><td>Réseaux convolutifs (CNN) entraînés sur MNIST.</td></tr>
+    <tr><th>Débruitage d’images</th><td>Implémentation et comparaison de débruiteurs convolutifs (<code>DnCNN</code>, <code>U-Net</code> et autoencodeurs).</td></tr>
+    <tr><th>Modèles génératifs</th><td>Autoencodeur variationnel (<code>VAE</code>) convolutif sur MNIST ; <code>VAE</code> et modèle de diffusion (<code>DDPM</code>) sur données synthétiques 2D.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Détection de fissures sur images de surfaces</h2>
+  <p>En complément des travaux du M2, mise en place d’une chaîne PyTorch de détection de fissures sur des images de surfaces, avec prétraitement des images, séparation stricte train / validation / test, entraînement et évaluation.</p>
+  <p>Deux paradigmes ont été implémentés et comparés&nbsp;:</p>
+  <ul>
+    <li><b>Classification supervisée par CNN</b>&nbsp;: apprentissage direct sur images annotées (surface saine vs fissurée).</li>
+    <li><b>Détection d’anomalies par autoencodeur convolutif</b>&nbsp;: entraînement sur surfaces saines uniquement, puis repérage des fissures à partir de l’erreur de reconstruction.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Ce que j’en retiens</h2>
+  <p>Coder ces architectures sans boîte noire (notamment la perte ELBO des VAE, le calendrier de bruit des DDPM et les connexions résiduelles d’un U-Net ou d’un DnCNN) clarifie les compromis entre capacité, coût d’entraînement et qualité de reconstruction. Sur la détection de fissures, opposer approche supervisée et détection d’anomalies montre concrètement l’intérêt de l’autoencodeur lorsque les défauts sont rares ou coûteux à annoter.</p>
+</section>
+</main>
+
+<footer><p>Nicola Rodrigues · <a href="../index.html">portfolio</a></p></footer>
+</body>
+</html>
